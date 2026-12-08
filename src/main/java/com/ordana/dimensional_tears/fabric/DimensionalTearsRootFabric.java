@@ -47,22 +47,7 @@ public class DimensionalTearsRootFabric implements ModInitializer {
         ModParticles.init();
         ModSoundEvents.init();
         ModWorldgenFeatures.bootstrap();
-        CreativeModeTabEvents.MODIFY_OUTPUT_ALL.register((tab, output) -> ModCreativeTabs.registerItemsToTabs(new DimensionalTearsPlatform.CreativeTabEvent() {
-            @Override
-            public ResourceKey<CreativeModeTab> tabKey() {
-               return BuiltInRegistries.CREATIVE_MODE_TAB.getResourceKey(tab).orElseThrow();
-            }
-
-            @Override
-            public void insertAfter(ItemStack anchor, ItemStack newItem) {
-                output.insertAfter(anchor, newItem);
-            }
-
-            @Override
-            public void insertBefore(ItemStack anchor, ItemStack newItem) {
-                output.insertBefore(anchor, newItem);
-            }
-        }));
+        ModCreativeTabs.registerItemsToTabs();
 
 //        RegHelper.addLootTableInjects(ModLootInjects::onLootInject);
 
@@ -70,7 +55,7 @@ public class DimensionalTearsRootFabric implements ModInitializer {
 
 
         UseBlockCallback.EVENT.register(DimensionalTearsRootFabric::onRightClickBlock);
-        CauldronFluidContent.registerCauldron(ModBlocks.DIMENSIONAL_TEARS_CAULDRON.get(), ModFluids.DIMENSIONAL_TEARS.get(), FluidConstants.BOTTLE, DimensionalTearsCauldronBlock.LEVEL);
+        CauldronFluidContent.registerCauldron(ModBlocks.DIMENSIONAL_TEARS_CAULDRON, ModFluids.DIMENSIONAL_TEARS, FluidConstants.BOTTLE, DimensionalTearsCauldronBlock.LEVEL);
         DimensionalTearsRoot.registerMessages(type -> PayloadTypeRegistry.clientboundPlay().register(type.type(), type.codec()));
         EntityFluidInteractionRegistry.register(ModTags.DIMENSIONAL_TEARS, DimensionalTearsBehavior.DIMENSIONAL_TEARS);
     }

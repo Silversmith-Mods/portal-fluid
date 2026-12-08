@@ -18,8 +18,7 @@
     "rifting.MobEffectInstanceMixin",
     "rifting.water_extinguish.EntityMixin",
     "rifting.water_extinguish.LayeredCauldronBlockMixin",
-    "rifting.water_extinguish.ThrownPotionMixin",
-    "tooltip.TooltipMixin"
+    "rifting.water_extinguish.ThrownPotionMixin"
   ],
   "client": [
     "KeyMappingAccessor",

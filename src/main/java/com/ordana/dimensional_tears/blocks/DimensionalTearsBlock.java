@@ -3,7 +3,6 @@ package com.ordana.dimensional_tears.blocks;
 import com.ordana.dimensional_tears.DimensionalTearsPlatform;
 import com.ordana.dimensional_tears.DimensionalTearsRoot;
 import com.ordana.dimensional_tears.configs.CommonConfigs;
-import com.ordana.dimensional_tears.reg.RegSupplier;
 import com.ordana.dimensional_tears.util.TeleportHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -36,8 +35,8 @@ public class DimensionalTearsBlock extends LiquidBlock {
     private static final VoxelShape BELOW_BLOCK = Shapes.block().move(0.0, -1.0, 0.0);
     public static final BooleanProperty IS_OCEAN = BooleanProperty.create("is_ocean");
 
-    public DimensionalTearsBlock(RegSupplier<FlowingFluid> flowingFluid, Properties properties) {
-        super(flowingFluid.get(), properties);
+    public DimensionalTearsBlock(FlowingFluid flowingFluid, Properties properties) {
+        super(flowingFluid, properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(IS_OCEAN, false));
     }
 

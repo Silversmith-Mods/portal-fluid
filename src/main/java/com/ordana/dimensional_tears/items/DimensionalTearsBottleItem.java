@@ -3,11 +3,9 @@ package com.ordana.dimensional_tears.items;
 import com.mojang.logging.LogUtils;
 import com.ordana.dimensional_tears.DimensionalTearsRoot;
 import com.ordana.dimensional_tears.blocks.DimensionalTearsCauldronBlock;
-import com.ordana.dimensional_tears.configs.CommonConfigs;
 import com.ordana.dimensional_tears.reg.ModComponents;
 import com.ordana.dimensional_tears.reg.ModItems;
 import com.ordana.dimensional_tears.reg.ModSoundEvents;
-import com.ordana.dimensional_tears.tooltip.RhymingGaslightTooltipItem;
 import com.ordana.dimensional_tears.tooltip.RhymingGaslightTooltipState;
 import com.ordana.dimensional_tears.util.TeleportHelper;
 import net.minecraft.ChatFormatting;
@@ -51,12 +49,11 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
 @SuppressWarnings("unused")
-public class DimensionalTearsBottleItem extends Item implements RhymingGaslightTooltipItem {
+public class DimensionalTearsBottleItem extends Item {
 
     private static final Logger LOGGER = LogUtils.getLogger();
     public static final FoodProperties FOOD_PROPERTIES = new FoodProperties.Builder()
@@ -81,33 +78,6 @@ public class DimensionalTearsBottleItem extends Item implements RhymingGaslightT
         return false;
     }
     //?}
-
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag tooltipFlag) {
-        tooltip.accept(RhymingGaslightTooltipState.getText());
-        GlobalPos anchorPos = stack.get(ModComponents.ANCHOR_POS.get());
-
-        if (anchorPos != null && DimensionalTearsRoot.CONFIG.capabilities.DIMENSIONAL_TEARS_DRINKING) {
-            BlockPos blockPos = anchorPos.pos();
-            tooltip.accept(Component.translatable("tooltip.dimensional_tears.dimensional_tears_pos", blockPos.getX(), blockPos.getY(), blockPos.getZ()).setStyle(Style.EMPTY.applyFormat(ChatFormatting.LIGHT_PURPLE)));
-        }
-
-//        if (!Translation.isShiftDown()) {
-//            tooltip.add(Translation.CROUCH.component());
-//            return;
-//        }
-
-//        tooltip.add(Translation.DIMENSIONAL_TEARS_1.component());
-//        tooltip.add(Translation.DIMENSIONAL_TEARS_2.component());
-//
-//        boolean respawnAnchorFluid = CommonConfigs.RESPAWN_ANCHOR_DIMENSIONAL_TEARS.get();
-//
-//        if (CommonConfigs.CRYING_OBSIDIAN_DIMENSIONAL_TEARS.get())
-//            tooltip.add(respawnAnchorFluid ? Translation.FROM_EITHER.component() : Translation.FROM_CRYING_OBSIDIAN.component());
-//        else if (respawnAnchorFluid)
-//            tooltip.add(Translation.FROM_RESPAWN_ANCHOR.component());
-    }
 
     @Override
     @NotNull
@@ -136,7 +106,7 @@ public class DimensionalTearsBottleItem extends Item implements RhymingGaslightT
     @Override
     public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @org.jspecify.annotations.Nullable EquipmentSlot slot) {
         if (level instanceof ServerLevel serverLevel) {
-            GlobalPos globalPos = itemStack.get(ModComponents.ANCHOR_POS.get());
+            GlobalPos globalPos = itemStack.get(ModComponents.ANCHOR_POS);
 
             if (globalPos == null)
                 return;
@@ -150,7 +120,7 @@ public class DimensionalTearsBottleItem extends Item implements RhymingGaslightT
             BlockState blockState = dimension.getBlockState(globalPos.pos());
 
             if (!(blockState.getBlock() instanceof RespawnAnchorBlock))
-                itemStack.remove(ModComponents.ANCHOR_POS.get());
+                itemStack.remove(ModComponents.ANCHOR_POS);
         }
     }
 
@@ -230,7 +200,7 @@ public class DimensionalTearsBottleItem extends Item implements RhymingGaslightT
         ParticleUtils.spawnParticlesOnBlockFaces(level, blockPos, ParticleTypes.FALLING_OBSIDIAN_TEAR, UniformInt.of(3, 5));
         playSound(level, blockPos, player, true);
 
-        ItemStack filledResult = ItemUtils.createFilledResult(itemStack, player, ModItems.DIMENSIONAL_TEARS_BOTTLE.get().getDefaultInstance());
+        ItemStack filledResult = ItemUtils.createFilledResult(itemStack, player, ModItems.DIMENSIONAL_TEARS_BOTTLE.getDefaultInstance());
 
         player.setItemInHand(interactionHand, filledResult);
         level.setBlockAndUpdate(blockPos, Blocks.OBSIDIAN.defaultBlockState());
@@ -248,8 +218,8 @@ public class DimensionalTearsBottleItem extends Item implements RhymingGaslightT
         ParticleUtils.spawnParticlesOnBlockFaces(level, blockPos, ParticleTypes.FALLING_OBSIDIAN_TEAR, UniformInt.of(3, 5));
         playSound(level, blockPos, player, true);
 
-        ItemStack portalFluidBottle = ModItems.DIMENSIONAL_TEARS_BOTTLE.get().getDefaultInstance();
-        portalFluidBottle.set(ModComponents.ANCHOR_POS.get(), new GlobalPos(level.dimension(), blockPos));
+        ItemStack portalFluidBottle = ModItems.DIMENSIONAL_TEARS_BOTTLE.getDefaultInstance();
+        portalFluidBottle.set(ModComponents.ANCHOR_POS, new GlobalPos(level.dimension(), blockPos));
 
         ItemStack filledResult = ItemUtils.createFilledResult(itemStack, player, portalFluidBottle);
 
@@ -270,7 +240,7 @@ public class DimensionalTearsBottleItem extends Item implements RhymingGaslightT
     @Nullable
     public static TeleportTransition getAnchorDimensionTransition(MinecraftServer minecraftServer, ServerPlayer serverPlayer, @Nullable ItemStack itemStack) {
         if (itemStack != null) {
-            GlobalPos globalPos = itemStack.get(ModComponents.ANCHOR_POS.get());
+            GlobalPos globalPos = itemStack.get(ModComponents.ANCHOR_POS);
 
             if (globalPos == null)
                 return null;

@@ -45,6 +45,7 @@ public class DimensionalTearsRootNeoForge {
         ResourceKey<? extends Registry<?>> key = event.getRegistryKey();
         if (key.equals(Registries.BLOCK)) {
            DimensionalTearsRoot.setInitiated();;
+            ModCreativeTabs.registerItemsToTabs();
             ModBlocks.init();
             ModEffects.init();
             ModComponents.init();
@@ -62,29 +63,9 @@ public class DimensionalTearsRootNeoForge {
 //        RegHelper.addLootTableInjects(ModLootInjects::onLootInject);
     }
 
-    @SubscribeEvent
-    public static void register(BuildCreativeModeTabContentsEvent event) {
-        ModCreativeTabs.registerItemsToTabs(new DimensionalTearsPlatform.CreativeTabEvent() {
-            @Override
-            public ResourceKey<CreativeModeTab> tabKey() {
-                return event.getTabKey();
-            }
-
-            @Override
-            public void insertAfter(ItemStack anchor, ItemStack newItem) {
-                event.insertAfter(anchor, newItem, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            }
-
-            @Override
-            public void insertBefore(ItemStack anchor, ItemStack newItem) {
-                event.insertBefore(anchor, newItem, CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS);
-            }
-        });
-    }
-
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void registerCauldron(RegisterCauldronFluidContentEvent event) {
-        event.register(ModBlocks.DIMENSIONAL_TEARS_CAULDRON.get(), ModFluids.DIMENSIONAL_TEARS.get(), FluidType.BUCKET_VOLUME, DimensionalTearsCauldronBlock.LEVEL);
+        event.register(ModBlocks.DIMENSIONAL_TEARS_CAULDRON, ModFluids.DIMENSIONAL_TEARS, FluidType.BUCKET_VOLUME, DimensionalTearsCauldronBlock.LEVEL);
     }
 
     @SubscribeEvent

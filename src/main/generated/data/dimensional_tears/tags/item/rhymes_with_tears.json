@@ -1,0 +1,10 @@
+{
+  "values": [
+    {
+      "id": "dimensional_tears:dimensional_tears",
+      "required": false
+    },
+    "dimensional_tears:dimensional_tears_bottle",
+    "dimensional_tears:dimensional_tears_bucket"
+  ]
+}

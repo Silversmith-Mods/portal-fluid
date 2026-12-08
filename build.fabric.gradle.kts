@@ -138,14 +138,11 @@ dependencies {
 
     implementation("net.fabricmc.fabric-api:fabric-api:${property("deps.fabric_api")}")
 
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    include("folk.sisby:kaleido-config:${property("deps.kaleido")}")
+    implementation("cc.cassian.asphodel:asphodel-api-fabric:${property("deps.asphodel_api")}+${property("deps.minecraft")}")
     implementation("cc.cassian.rrv:reliable-recipe-viewer-fabric:${property("deps.rrv")}+${property("deps.minecraft")}")
     compileOnly("maven.modrinth:modmenu:${property("deps.modmenu")}")
     localRuntime("maven.modrinth:modmenu:${property("deps.modmenu")}")
     localRuntime("maven.modrinth:datapack-error-viewer:1.0.0+mc26.1")
-    localRuntime("maven.modrinth:mcqoy:${property("deps.mcqoy")}")
-    localRuntime("dev.isxander:yet-another-config-lib:${property("deps.yacl")}")
 }
 
 configurations.all {

@@ -33,12 +33,12 @@ public class DimensionalTearsRootNeoForgeClient {
 
     @SubscribeEvent
     public static void registerModels(RegisterFluidModelsEvent event) {
-        event.register(DimensionalTearsFluidRenderer.model(), ModFluids.DIMENSIONAL_TEARS.get(), ModFluids.FLOWING_DIMENSIONAL_TEARS.get());
+        event.register(DimensionalTearsFluidRenderer.model(), ModFluids.DIMENSIONAL_TEARS, ModFluids.FLOWING_DIMENSIONAL_TEARS);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void registerClientFluid(RegisterClientExtensionsEvent event) {
-        event.registerFluidType(new DimensionalTearsFluidRenderer(), ModFluidTypes.DIMENSIONAL_TEARS_TYPE.get());
+        event.registerFluidType(new DimensionalTearsFluidRenderer(), ModFluidTypes.DIMENSIONAL_TEARS_TYPE);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)

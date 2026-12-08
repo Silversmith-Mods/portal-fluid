@@ -98,7 +98,7 @@ public class DimensionalTearsCauldronBlock extends AbstractCauldronBlock {
     }
 
     public static BlockState getNextCauldronState(BlockState blockState) {
-        Block block = ModBlocks.DIMENSIONAL_TEARS_CAULDRON.get();
+        Block block = ModBlocks.DIMENSIONAL_TEARS_CAULDRON;
         return blockState.is(block) ? blockState.cycle(LEVEL) : block.defaultBlockState();
     }
 
@@ -111,7 +111,7 @@ public class DimensionalTearsCauldronBlock extends AbstractCauldronBlock {
 
     public static InteractionResult tryCollectWithBottle(ItemStack itemStack, BlockPos blockPos, BlockState blockState, Player player, Level level, InteractionHand interactionHand) {
         DimensionalTearsBottleItem.playSound(level, blockPos, player, true);
-        ItemStack filledResult = ItemUtils.createFilledResult(itemStack, player, ModItems.DIMENSIONAL_TEARS_BOTTLE.get().getDefaultInstance());
+        ItemStack filledResult = ItemUtils.createFilledResult(itemStack, player, ModItems.DIMENSIONAL_TEARS_BOTTLE.getDefaultInstance());
 
         player.setItemInHand(interactionHand, filledResult);
         level.setBlockAndUpdate(blockPos, getPreviousCauldronState(blockState));
@@ -127,7 +127,7 @@ public class DimensionalTearsCauldronBlock extends AbstractCauldronBlock {
             return InteractionResult.PASS;
 
         DimensionalTearsBucketItem.playSound(level, blockPos, player, true);
-        ItemStack filledResult = ItemUtils.createFilledResult(itemStack, player, ModItems.DIMENSIONAL_TEARS_BUCKET.get().getDefaultInstance());
+        ItemStack filledResult = ItemUtils.createFilledResult(itemStack, player, ModItems.DIMENSIONAL_TEARS_BUCKET.getDefaultInstance());
 
         player.setItemInHand(interactionHand, filledResult);
         level.setBlockAndUpdate(blockPos, Blocks.CAULDRON.defaultBlockState());

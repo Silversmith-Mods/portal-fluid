@@ -144,8 +144,7 @@ neoForge {
 
 dependencies {
     implementation("cc.cassian.rrv:reliable-recipe-viewer-neoforge:${property("deps.rrv")}+${property("deps.minecraft")}")
-    implementation("folk.sisby:kaleido-config:${property("deps.kaleido")}")
-    jarJar("folk.sisby:kaleido-config:${property("deps.kaleido")}")
+    implementation("cc.cassian.asphodel:asphodel-api-neoforge:${property("deps.asphodel_api")}+${property("deps.minecraft")}")
 }
 
 

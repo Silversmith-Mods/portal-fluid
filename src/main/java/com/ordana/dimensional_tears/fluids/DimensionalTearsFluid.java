@@ -85,17 +85,17 @@ public abstract class DimensionalTearsFluid extends FlowingFluid {
 
     @NotNull
     public Fluid getFlowing() {
-        return ModFluids.FLOWING_DIMENSIONAL_TEARS.get();
+        return ModFluids.FLOWING_DIMENSIONAL_TEARS;
     }
 
     @NotNull
     public Fluid getSource() {
-        return ModFluids.DIMENSIONAL_TEARS.get();
+        return ModFluids.DIMENSIONAL_TEARS;
     }
 
     @NotNull
     public Item getBucket() {
-        return ModItems.DIMENSIONAL_TEARS_BUCKET.get();
+        return ModItems.DIMENSIONAL_TEARS_BUCKET;
     }
 
     @NotNull
@@ -141,12 +141,12 @@ public abstract class DimensionalTearsFluid extends FlowingFluid {
     @Override
     @NotNull
     protected BlockState createLegacyBlock(FluidState fluidState) {
-        return ModBlocks.DIMENSIONAL_TEARS.get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(fluidState));
+        return ModBlocks.DIMENSIONAL_TEARS.defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(fluidState));
     }
 
     @Override
     public boolean isSame(Fluid fluid) {
-        return fluid == ModFluids.DIMENSIONAL_TEARS.get() || fluid == ModFluids.FLOWING_DIMENSIONAL_TEARS.get();
+        return fluid == ModFluids.DIMENSIONAL_TEARS || fluid == ModFluids.FLOWING_DIMENSIONAL_TEARS;
     }
 
     public static boolean isBoatRowingIn(Level level, AABB boundingBox, Supplier<Double> waterLevelGetter, Consumer<Double> waterLevelSetter) {
@@ -233,7 +233,7 @@ public abstract class DimensionalTearsFluid extends FlowingFluid {
     /*@Override
     @NotNull
     public FluidType getFluidType() {
-        return ModFluidTypes.DIMENSIONAL_TEARS_TYPE.get();
+        return ModFluidTypes.DIMENSIONAL_TEARS_TYPE;
     }
     *///?}
 

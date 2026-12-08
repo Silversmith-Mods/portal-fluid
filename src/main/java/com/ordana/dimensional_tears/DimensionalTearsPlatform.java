@@ -53,7 +53,7 @@ public class DimensionalTearsPlatform {
         //? fabric
         return entity.isEyeInFluid(ModTags.DIMENSIONAL_TEARS);
         //? neoforge
-        //return DimensionalTearsRoot.isInitiated() && entity.isEyeInFluidType(ModFluidTypes.DIMENSIONAL_TEARS_TYPE.get());
+        //return DimensionalTearsRoot.isInitiated() && entity.isEyeInFluidType(ModFluidTypes.DIMENSIONAL_TEARS_TYPE);
     }
 
     @Contract
@@ -61,7 +61,7 @@ public class DimensionalTearsPlatform {
         //? fabric
         return entity.getFluidHeight(ModTags.DIMENSIONAL_TEARS);
         //? neoforge
-        //return entity.getFluidTypeHeight(ModFluidTypes.DIMENSIONAL_TEARS_TYPE.get());
+        //return entity.getFluidTypeHeight(ModFluidTypes.DIMENSIONAL_TEARS_TYPE);
     }
 
     public static boolean isInDimTears(Entity entity) {

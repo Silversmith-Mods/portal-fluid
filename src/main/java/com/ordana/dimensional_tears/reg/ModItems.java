@@ -20,7 +20,7 @@ import static com.ordana.dimensional_tears.DimensionalTearsRoot.MOD_ID;
 
 public interface ModItems {
 
-    RegSupplier<DimensionalTearsBottleItem> DIMENSIONAL_TEARS_BOTTLE = regItem(
+    DimensionalTearsBottleItem DIMENSIONAL_TEARS_BOTTLE = regItem(
         "dimensional_tears_bottle",
         DimensionalTearsBottleItem::new,
             new Item.Properties()
@@ -30,9 +30,9 @@ public interface ModItems {
                 .craftRemainder(Items.GLASS_BOTTLE)
     );
 
-    RegSupplier<DimensionalTearsBucketItem> DIMENSIONAL_TEARS_BUCKET = regItem(
+    DimensionalTearsBucketItem DIMENSIONAL_TEARS_BUCKET = regItem(
         "dimensional_tears_bucket",
-        p->new DimensionalTearsBucketItem(ModFluids.DIMENSIONAL_TEARS.get(), p),
+        p->new DimensionalTearsBucketItem(ModFluids.DIMENSIONAL_TEARS, p),
             new Item.Properties()
                 .stacksTo(1)
                 .rarity(Rarity.UNCOMMON)
@@ -40,11 +40,10 @@ public interface ModItems {
     );
 
 
-    static <T extends Item> RegSupplier<T> regItem(String id, Function<Item.Properties, T> factory, Item.Properties settings) {
+    static <T extends Item> T regItem(String id, Function<Item.Properties, T> factory, Item.Properties settings) {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(MOD_ID, id));
         T block = factory.apply(settings.setId(key));
-        var entry = Registry.register(BuiltInRegistries.ITEM, key, block);
-        return new RegSupplier<>(key.identifier(), entry);
+		return Registry.register(BuiltInRegistries.ITEM, key, block);
     }
 
 

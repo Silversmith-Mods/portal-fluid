@@ -24,19 +24,19 @@ import java.util.function.Supplier;
 
 public interface ModWorldgenFeatures {
 
-    RegSupplier<Feature<BlockStripeFeatureConfig>> BLOCK_STRIPE_FEATURE = registerFeature(
+    Feature<BlockStripeFeatureConfig> BLOCK_STRIPE_FEATURE = registerFeature(
         "block_stripe",
         () -> new BlockStripeFeature(BlockStripeFeatureConfig.CODEC)
     );
 
-    RegSupplier<Feature<DimensionalTearsOceanConfig>> DIMENSIONAL_TEARS_OCEAN_FEATURE = registerFeature(
+    Feature<DimensionalTearsOceanConfig> DIMENSIONAL_TEARS_OCEAN_FEATURE = registerFeature(
         "dimensional_tears_ocean",
         () -> new DimensionalTearsOceanFeature(DimensionalTearsOceanConfig.CODEC)
     );
 
-    private static <FC extends FeatureConfiguration, T extends Feature<FC>> RegSupplier<T> registerFeature(String path, Supplier<T> supplier) {
+    private static <FC extends FeatureConfiguration, T extends Feature<FC>> T registerFeature(String path, Supplier<T> supplier) {
         Identifier res = DimensionalTearsRoot.res(path);
-        return new RegSupplier<>(res, Registry.register(BuiltInRegistries.FEATURE, res, supplier.get()));
+        return Registry.register(BuiltInRegistries.FEATURE, res, supplier.get());
     }
 
     static void bootstrap() {

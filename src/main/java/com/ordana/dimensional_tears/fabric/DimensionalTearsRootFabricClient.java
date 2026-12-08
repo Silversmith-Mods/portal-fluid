@@ -23,7 +23,7 @@ public class DimensionalTearsRootFabricClient implements ClientModInitializer {
         DimensionalTearsClient.init();
         ParticleProviderRegistry.getInstance().register(ModParticles.RIFT_FLAME, RiftFlameParticle.Provider::new);
         ClientLifecycleEvents.CLIENT_STARTED.register(minecraft ->
-            FluidRenderingRegistry.register(ModFluids.DIMENSIONAL_TEARS.get(), ModFluids.FLOWING_DIMENSIONAL_TEARS.get(), DimensionalTearsFluidRenderer.model(), new DimensionalTearsFluidRenderer())
+            FluidRenderingRegistry.register(ModFluids.DIMENSIONAL_TEARS, ModFluids.FLOWING_DIMENSIONAL_TEARS, DimensionalTearsFluidRenderer.model(), new DimensionalTearsFluidRenderer())
         );
 
         ClientPlayNetworking.registerGlobalReceiver(RiftingParticleS2CMessage.TYPE.type(), (payload, context) -> {

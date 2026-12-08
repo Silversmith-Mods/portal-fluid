@@ -13,13 +13,13 @@ import java.util.function.Supplier;
 
 public interface ModFluids {
 
-    RegSupplier<FlowingFluid> FLOWING_DIMENSIONAL_TEARS = registerFluid("flowing_dimensional_tears", DimensionalTearsFluid.Flowing::new);
-    RegSupplier<FlowingFluid> DIMENSIONAL_TEARS = registerFluid("dimensional_tears", DimensionalTearsFluid.Source::new);
+    FlowingFluid FLOWING_DIMENSIONAL_TEARS = registerFluid("flowing_dimensional_tears", DimensionalTearsFluid.Flowing::new);
+    FlowingFluid DIMENSIONAL_TEARS = registerFluid("dimensional_tears", DimensionalTearsFluid.Source::new);
 
-    private static <T extends Fluid> RegSupplier<T> registerFluid(String path, Supplier<T> fluidSupplier) {
+    private static <T extends Fluid> T registerFluid(String path, Supplier<T> fluidSupplier) {
         DimensionalTearsPlatform.addAlias(BuiltInRegistries.FLUID, path);
         Identifier res = DimensionalTearsRoot.res(path);
-        return new RegSupplier<>(res, Registry.register(BuiltInRegistries.FLUID, res, fluidSupplier.get()));
+        return Registry.register(BuiltInRegistries.FLUID, res, fluidSupplier.get());
     }
 
     static void init() {}

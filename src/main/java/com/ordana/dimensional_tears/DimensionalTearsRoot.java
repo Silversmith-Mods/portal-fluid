@@ -1,5 +1,7 @@
 package com.ordana.dimensional_tears;
 
+import cc.cassian.asphodel.Platform;
+import cc.cassian.asphodel.events.EventDispatcher;
 import com.ordana.dimensional_tears.configs.CommonConfigs;
 import com.ordana.dimensional_tears.networking.RiftingParticleS2CMessage;
 import com.ordana.dimensional_tears.reg.*;
@@ -11,8 +13,8 @@ public class DimensionalTearsRoot {
 
     public static final String MOD_ID = "dimensional_tears";
     public static final Logger LOGGER = LogManager.getLogger();
-    public static final CommonConfigs CONFIG = CommonConfigs.createToml(DimensionalTearsPlatform.getConfigDirectory(), MOD_ID, "common", CommonConfigs.class);
-
+    public static final CommonConfigs CONFIG = CommonConfigs.createToml(Platform.INSTANCE.configPath(), MOD_ID, "common", CommonConfigs.class);
+    public static EventDispatcher EVENTS = new EventDispatcher(MOD_ID);
     private static boolean initiated = false;
 
     public static Identifier res(String path) {

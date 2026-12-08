@@ -3,7 +3,6 @@ package com.ordana.dimensional_tears.items;
 import com.ordana.dimensional_tears.blocks.DimensionalTearsCauldronBlock;
 import com.ordana.dimensional_tears.reg.ModBlocks;
 import com.ordana.dimensional_tears.reg.ModSoundEvents;
-import com.ordana.dimensional_tears.tooltip.RhymingGaslightTooltipItem;
 import com.ordana.dimensional_tears.tooltip.RhymingGaslightTooltipState;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
@@ -24,17 +23,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
-import java.lang.reflect.Field;
-import java.util.List;
 import java.util.function.Consumer;
 
 import static net.minecraft.world.level.block.LayeredCauldronBlock.LEVEL;
 import static net.minecraft.world.level.block.LayeredCauldronBlock.MAX_FILL_LEVEL;
 
 @SuppressWarnings("unused")
-public class DimensionalTearsBucketItem extends BucketItem implements RhymingGaslightTooltipItem {
+public class DimensionalTearsBucketItem extends BucketItem {
 
 
     public DimensionalTearsBucketItem(Fluid fluid, Properties properties) {
@@ -52,19 +48,6 @@ public class DimensionalTearsBucketItem extends BucketItem implements RhymingGas
         return false;
     }
     //?}
-
-
-    @Override
-    public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag tooltipFlag) {
-        tooltip.accept(RhymingGaslightTooltipState.getText());
-
-//        if (Translation.isShiftDown()) {
-//            tooltip.add(Translation.DIMENSIONAL_TEARS_BUCKET_1.component());
-//            tooltip.add(Translation.DIMENSIONAL_TEARS_BUCKET_2.component());
-//            tooltip.add(Translation.DIMENSIONAL_TEARS_BUCKET_3.component());
-//        }
-//        else tooltip.add(Translation.CROUCH.component());
-    }
 
     @Override
     @NotNull
@@ -84,7 +67,7 @@ public class DimensionalTearsBucketItem extends BucketItem implements RhymingGas
         ItemStack itemStack2 = ItemUtils.createFilledResult(itemStack, player, Items.BUCKET.getDefaultInstance());
 
         player.setItemInHand(context.getHand(), itemStack2);
-        level.setBlockAndUpdate(blockPos, ModBlocks.DIMENSIONAL_TEARS_CAULDRON.get().defaultBlockState().setValue(LEVEL, MAX_FILL_LEVEL));
+        level.setBlockAndUpdate(blockPos, ModBlocks.DIMENSIONAL_TEARS_CAULDRON.defaultBlockState().setValue(LEVEL, MAX_FILL_LEVEL));
 
         if (player instanceof ServerPlayer serverPlayer)
             CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(serverPlayer, blockPos, itemStack);

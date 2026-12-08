@@ -1,6 +1,6 @@
 package com.ordana.dimensional_tears.mixins.tooltip;
 
-import com.ordana.dimensional_tears.tooltip.RhymingGaslightTooltipItem;
+import com.ordana.dimensional_tears.reg.ModTags;
 import com.ordana.dimensional_tears.tooltip.RhymingGaslightTooltipState;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -28,7 +28,7 @@ public class RhymingGaslightTooltipMixin extends Screen {
 
     @Inject(method = "extractContents", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;getHoveredSlot(DD)Lnet/minecraft/world/inventory/Slot;", shift = At.Shift.AFTER))
     private void gaslightGatekeepGirlboss(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
-        boolean portalFluidHovered = this.hoveredSlot != null && this.hoveredSlot.hasItem() && this.hoveredSlot.getItem().getItem() instanceof RhymingGaslightTooltipItem;
+        boolean portalFluidHovered = this.hoveredSlot != null && this.hoveredSlot.hasItem() && this.hoveredSlot.getItem().is(ModTags.RHYMES_WITH_TEARS);
 
         if (portalFluidHovered) {
             if (!this.dimensional_tears$lastStackHoveredWasPortalFluid) {

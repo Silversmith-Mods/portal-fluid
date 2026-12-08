@@ -38,7 +38,7 @@ public class DimensionalTearsOceanFeature extends Feature<DimensionalTearsOceanC
             if (!cachedChunk.getBlockState(blockPos).isAir())
                 continue;
 
-            BlockState blockState = ModBlocks.DIMENSIONAL_TEARS.get()
+            BlockState blockState = ModBlocks.DIMENSIONAL_TEARS
                 .defaultBlockState()
                 .setValue(DimensionalTearsBlock.IS_OCEAN, true);
 

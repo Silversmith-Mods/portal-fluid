@@ -42,7 +42,7 @@ public class GlassBottleMixin extends Item {
         player.awardStat(Stats.ITEM_USED.get(this));
 
         ItemStack itemStack = player.getItemInHand(interactionHand);
-        ItemStack filledResult = ItemUtils.createFilledResult(itemStack, player, ModItems.DIMENSIONAL_TEARS_BOTTLE.get().getDefaultInstance());
+        ItemStack filledResult = ItemUtils.createFilledResult(itemStack, player, ModItems.DIMENSIONAL_TEARS_BOTTLE.getDefaultInstance());
 
         return InteractionResult.SUCCESS_SERVER;
     }
