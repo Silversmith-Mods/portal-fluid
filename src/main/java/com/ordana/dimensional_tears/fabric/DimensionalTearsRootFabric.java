@@ -10,6 +10,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.registry.fluid.EntityFluidInteractionRegistry;
 import net.fabricmc.fabric.api.registry.fluid.FluidBehavior;
@@ -23,7 +24,9 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.BlockHitResult;
 
 public class DimensionalTearsRootFabric implements ModInitializer {
@@ -36,9 +39,6 @@ public class DimensionalTearsRootFabric implements ModInitializer {
             return;
 
         DimensionalTearsRoot.setInitiated();;
-
-        //FIXME
-//        ModLootOverrides.INSTANCE.register();
         ModBlocks.init();
         ModFluids.init();
         ModItems.init();
@@ -49,8 +49,6 @@ public class DimensionalTearsRootFabric implements ModInitializer {
         ModWorldgenFeatures.bootstrap();
         ModCreativeTabs.registerItemsToTabs();
 
-//        RegHelper.addLootTableInjects(ModLootInjects::onLootInject);
-
         ServerLifecycleEvents.SERVER_STARTING.register(s -> currentServer = s);
 
 
@@ -58,6 +56,11 @@ public class DimensionalTearsRootFabric implements ModInitializer {
         CauldronFluidContent.registerCauldron(ModBlocks.DIMENSIONAL_TEARS_CAULDRON, ModFluids.DIMENSIONAL_TEARS, FluidConstants.BOTTLE, DimensionalTearsCauldronBlock.LEVEL);
         DimensionalTearsRoot.registerMessages(type -> PayloadTypeRegistry.clientboundPlay().register(type.type(), type.codec()));
         EntityFluidInteractionRegistry.register(ModTags.DIMENSIONAL_TEARS, DimensionalTearsBehavior.DIMENSIONAL_TEARS);
+        LootTableEvents.MODIFY_DROPS.register((holder, context, drops) -> {
+            if (holder.is(BuiltInLootTables.PIGLIN_BARTERING) && !DimensionalTearsRoot.CONFIG.obtaining.PIGLINS_GIVE_CRYING_OBSIDIAN) {
+                drops.removeIf(c->c.is(Items.CRYING_OBSIDIAN));
+            }
+        });
     }
 
     public static InteractionResult onRightClickBlock(Player player, Level level, InteractionHand hand, BlockHitResult hitResult) {

@@ -34,7 +34,7 @@ public class CommonConfigs extends WrappedConfig {
 
     public Fluids fluids = new Fluids();
     public static class Fluids implements Section {
-        public boolean DIMENSIONAL_TEARS_OCEAN = false;
+        public boolean DIMENSIONAL_TEARS_OCEAN = true;
         public boolean DIMENSIONAL_TEARS_SOURCE_CONVERSION = false;
         @IntegerRange(min =  5, max = SharedConstants.TICKS_PER_SECOND * 10)
         public int FLUID_FLOWING_TICK_RATE = 10;
